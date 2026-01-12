@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Memory Journal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2563eb">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Authentication Modal -->
+    <aside id="authModal" class="auth-modal hidden">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>Welcome to Your Journal</h2>
+                <p>Sign in to access your memories</p>
+            </div>
+            
+            <form id="authForm" class="auth-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter your username">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="rememberMe" class="custom-checkbox">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">
+                    Sign In
+                </button>
+                
+                <div class="toggle-auth-container">
+                    <button type="button" id="toggleAuth" class="link-button">
+                        Don't have an account? Register
+                    </button>
+                </div>
+            </form>
+        </div>
+    </aside>
+
+    <!-- Main App Container -->
+    <div id="appContainer" class="hidden">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>My Memory Journal</h1>
+                    <span id="userGreeting" class="user-greeting"></span>
+                </div>
+                
+                <div class="header-right">
+                    <div class="search-wrapper">
+                        <i class="ri-search-line search-icon"></i>
+                        <input type="text" id="searchInput" placeholder="Search entries..." class="search-input">
+                    </div>
+                    
+                    <button id="logoutBtn" class="icon-button">
+                        <i class="ri-logout-box-line"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation & Controls -->
+        <nav class="main-nav">
+            <div class="nav-content">
+                <div class="nav-left">
+                    <button id="newEntryBtn" class="btn btn-primary">
+                        <i class="ri-add-line"></i>
+                        New Entry
+                    </button>
+                    
+                    <button id="viewAllBtn" class="btn btn-secondary">
+                        <i class="ri-grid-line"></i>
+                        View All
+                    </button>
+                </div>
+                
+                <div class="nav-right">
+                    <select id="dateFilter" class="date-filter">
+                        <option value="all">All Entries</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Entry Form -->
+            <article id="entryForm" class="hidden entry-form-container">
+                <div class="entry-form-card">
+                    <div class="entry-form-header">
+                        <div class="form-header-content">
+                            <h2 id="formTitle">Create New Entry</h2>
+                            <div id="entryDateTime" class="entry-datetime"></div>
+                        </div>
+                    </div>
+                    
+                    <form id="diaryForm" class="diary-form">
+                        <div class="form-group">
+                            <label for="entryContent">Your Thoughts</label>
+                            <textarea id="entryContent" rows="8" placeholder="What's on your mind today? Share your thoughts, experiences, and memories..."></textarea>
+                        </div>
+                        
+                        <!-- Media Upload Section -->
+                        <div class="media-grid">
+                            <!-- Image Upload -->
+                            <div class="media-upload-box">
+                                <i class="ri-image-line ri-2x media-icon"></i>
+                                <p class="media-label">Add Photos</p>
+                                <input type="file" id="imageInput" accept="image/*" multiple class="hidden">
+                                <button type="button" onclick="document.getElementById('imageInput').click()" class="btn btn-secondary btn-small">
+                                    Choose Images
+                                </button>
+                                <div id="imagePreview" class="image-preview-grid"></div>
+                            </div>
+                            
+                            <!-- Voice Recording -->
+                            <div class="media-upload-box">
+                                <i class="ri-mic-line ri-2x media-icon"></i>
+                                <p class="media-label">Voice Note</p>
+                                <div class="voice-controls">
+                                    <button type="button" id="recordBtn" class="btn btn-danger btn-small">
+                                        <i class="ri-record-circle-line"></i>
+                                        Record
+                                    </button>
+                                    <div id="voicePreview" class="hidden voice-preview-container">
+                                        <div class="voice-visualizer">
+                                            <div class="voice-wave"></div>
+                                        </div>
+                                        <audio controls class="voice-audio"></audio>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Video Upload -->
+                            <div class="media-upload-box">
+                                <i class="ri-video-line ri-2x media-icon"></i>
+                                <p class="media-label">Add Video</p>
+                                <input type="file" id="videoInput" accept="video/*" class="hidden">
+                                <button type="button" onclick="document.getElementById('videoInput').click()" class="btn btn-secondary btn-small">
+                                    Choose Video
+                                </button>
+                                <div id="videoPreview" class="video-preview-container"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Form Actions -->
+                        <div class="form-actions">
+                            <button type="button" id="cancelBtn" class="btn btn-secondary">
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                Save Entry
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </article>
+
+            <!-- Entries Grid View -->
+            <section id="entriesGrid" class="entries-grid">
+                <!-- Entries will be dynamically loaded here -->
+            </section>
+
+            <!-- Empty State -->
+            <section id="emptyState" class="empty-state hidden">
+                <i class="ri-book-open-line ri-4x empty-icon"></i>
+                <h3>Your journal is empty</h3>
+                <p>Start capturing your memories and thoughts today</p>
+                <button id="createFirstEntry" class="btn btn-primary">
+                    Create Your First Entry
+                </button>
+            </section>
+
+            <!-- Individual Entry Detail View -->
+            <article id="entryDetail" class="hidden entry-detail-container">
+                <div class="entry-detail-card">
+                    <div class="entry-detail-header">
+                        <button id="backToGrid" class="icon-button">
+                            <i class="ri-arrow-left-line"></i>
+                        </button>
+                        <div class="entry-actions">
+                            <button id="editEntry" class="icon-button icon-button-primary">
+                                <i class="ri-edit-line"></i>
+                            </button>
+                            <button id="deleteEntry" class="icon-button icon-button-danger">
+                                <i class="ri-delete-bin-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="entryDetailContent">
+                        <!-- Entry content will be loaded here -->
+                    </div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
